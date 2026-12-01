@@ -187,3 +187,20 @@ footer img { width: 28px; height: 28px; opacity: .85; }
 .feature-kart { border-color: #6a43b8; }
 .feature-kart:hover, .feature-kart:focus-visible { border-color: #f2c14e; box-shadow: 0 10px 30px #000a, 0 0 26px #b44dff66; }
 .feature-kart .feature-logo { width: 190px; }
+
+/* Parceria OMG Play (dez/2026) */
+.partner {
+  display: grid; grid-template-columns: 240px 1fr; gap: 10px 28px; align-items: center;
+  padding: 24px 26px; margin-bottom: 8px; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid #ff6f3c; border-radius: 14px;
+  transition: border-color .2s;
+}
+.partner:hover, .partner:focus-visible { border-color: var(--rule-hot); border-left-color: #ff6f3c; }
+.partner-logo { width: 100%; height: auto; grid-row: span 2; }
+.partner-text { color: var(--muted); }
+.partner .feature-cta { justify-self: start; }
+.partner-text b { color: var(--ink); }
+@media (max-width: 700px) {
+  .partner { grid-template-columns: 1fr; }
+  .partner-logo { max-width: 220px; grid-row: auto; }
+}

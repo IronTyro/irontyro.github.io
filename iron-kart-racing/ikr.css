@@ -192,3 +192,9 @@ h3 { font-size: 22px; margin: 0 0 8px; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* PC pela OMG Play (dez/2026) */
+.hero-soon { margin: 24px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.omg-logo { display: block; width: 220px; margin: 18px auto 6px; }
+.omg-logo img { width: 100%; }
+.final .hero-soon { margin-top: 34px; }
