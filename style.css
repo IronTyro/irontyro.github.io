@@ -172,7 +172,7 @@ footer::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
   background: linear-gradient(90deg, transparent, var(--rule-hot), transparent);
 }
-footer .wrap { display: flex; align-items: center; gap: 10px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 footer img { width: 28px; height: 28px; opacity: .85; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -203,4 +203,27 @@ footer img { width: 28px; height: 28px; opacity: .85; }
 @media (max-width: 700px) {
   .partner { grid-template-columns: 1fr; }
   .partner-logo { max-width: 220px; grid-row: auto; }
+}
+
+/* Instagram do estúdio (dez/2026) */
+.insta {
+  display: grid; grid-template-columns: 56px 1fr; gap: 8px 20px; align-items: center;
+  padding: 22px 26px; margin-bottom: 8px; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid #d6297a; border-radius: 14px;
+  transition: border-color .2s;
+}
+.insta:hover, .insta:focus-visible { border-color: var(--rule-hot); border-left-color: #d6297a; }
+.insta .ig { width: 56px; height: 56px; grid-row: span 2; fill: none; stroke: #f06aa8; stroke-width: 1.8; }
+.insta .ig .dot { fill: #f06aa8; stroke: none; }
+.insta-text { color: var(--muted); }
+.insta-text b:first-child { display: block; color: var(--ink); font-size: 1.15em; margin-bottom: 2px; }
+.insta-text b { color: var(--ink); }
+.insta .feature-cta { justify-self: start; }
+.foot-ig { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
+.foot-ig:hover { color: var(--ink); }
+footer .foot-ig .ig { width: 18px; height: 18px; opacity: 1; fill: none; stroke: currentColor; stroke-width: 2; }
+footer .foot-ig .ig .dot { fill: currentColor; stroke: none; }
+@media (max-width: 700px) {
+  .insta { grid-template-columns: 1fr; }
+  .insta .ig { grid-row: auto; width: 44px; height: 44px; }
 }
