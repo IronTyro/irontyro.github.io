@@ -1,0 +1,165 @@
+/* Entherya's Tavern — madeira, pergaminho, dourado e brasa (as cores do jogo) */
+@font-face {
+  font-family: "Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("../fonts/cinzel-latin.woff2") format("woff2");
+}
+:root {
+  --ground: #1b110a;
+  --ground-2: #24170d;
+  --wood: #5a3519;
+  --wood-hi: #8a5426;
+  --parch: #f6e6c4;
+  --parch-2: #ead2a2;
+  --ink: #fbf1dc;
+  --muted: #d9c4a0;
+  --brown: #3b2312;
+  --gold: #f2b84b;
+  --gold-hot: #ffd57a;
+  --ember: #ff8a3d;
+  --leaf: #7fb542;
+  --display: "Cinzel", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); overflow-x: hidden; font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--ground); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--gold-hot); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.center { text-align: center; }
+h2, h3, .kicker, .btn, .ribbon, .top nav a { font-family: var(--display); font-weight: 800; }
+h2 { font-size: clamp(28px, 4.6vw, 48px); line-height: 1.1; margin: .15em 0 .45em;
+  background: linear-gradient(180deg, #fff6df 25%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 #2a1608); }
+h3 { font-size: 20px; margin: 0 0 8px; color: var(--brown); }
+.kicker { color: var(--ember); text-transform: uppercase; font-size: 14px; letter-spacing: .2em; margin: 0; }
+.lead { max-width: 64ch; margin: 0 auto 30px; color: var(--muted); }
+
+/* ---------- topo ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: #1b110ae8; backdrop-filter: blur(8px);
+  border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, transparent, var(--wood-hi), var(--gold), var(--wood-hi), transparent) 1; }
+.top-row { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.studio { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; }
+.top nav { display: flex; gap: 4px 18px; flex-wrap: wrap; margin-left: auto; }
+.top nav a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 4px 2px; border-bottom: 3px solid transparent; }
+.top nav a:hover, .top nav a:focus-visible { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ---------- botões (como os do jogo: dourado e madeira) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border-radius: 14px;
+  text-decoration: none; font-size: 16px; letter-spacing: .04em; }
+.btn-gold { color: #3b2108; background: linear-gradient(180deg, var(--gold-hot), var(--gold) 55%, #d98a1c);
+  box-shadow: 0 0 0 3px #fff5 inset, 0 6px 0 #8a4f10, 0 0 30px #f2b84b55; }
+.btn-gold.is-soon { cursor: default; }
+.btn-wood { color: var(--ink); background: linear-gradient(180deg, var(--wood-hi), var(--wood)); border: 3px solid #a8743c; box-shadow: 0 6px 0 #2e1a0b; }
+.btn-wood:hover, .btn-wood:focus-visible { border-color: var(--gold); color: var(--gold-hot); }
+.btn.big { min-height: 62px; font-size: 19px; padding: 0 40px; margin-top: 10px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 40px 0 80px; min-height: min(92vh, 860px); display: flex; align-items: center; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) brightness(.62); animation: breathe 20s ease-in-out infinite alternate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 55% 50% at 50% 40%, #1b110a99, transparent 75%),
+              linear-gradient(180deg, #1b110a55 0%, #1b110a00 30%, #1b110a 97%); }
+@keyframes breathe { to { transform: scale(1.07); } }
+.hero-inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero-logo { width: min(600px, 90vw); filter: drop-shadow(0 16px 26px #000c); animation: pop .9s cubic-bezier(.2, 1.5, .4, 1) both, float 5s 1s ease-in-out infinite; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.hero-tag { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 3.2vw, 32px); line-height: 1.2; margin: 6px 0 8px; text-shadow: 0 3px 0 #2a1608, 0 0 20px #000; }
+.hero-tag em { color: var(--gold-hot); font-style: normal; }
+.hero-tag strong { color: var(--ember); }
+.hero-sub { max-width: 60ch; color: #f3e5c8; margin: 0 0 24px; text-shadow: 0 2px 8px #000; }
+.hero-cta { display: flex; gap: 16px 20px; flex-wrap: wrap; justify-content: center; }
+.hero-soon { color: var(--muted); font-size: 14px; margin: 18px 0 0; text-shadow: 0 2px 6px #000; }
+
+/* brasas subindo */
+.embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.embers i { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-hot);
+  box-shadow: 0 0 10px 3px #ff8a3daa; animation: rise 7s linear infinite; opacity: 0; }
+.embers i:nth-child(1) { left: 8%; animation-delay: 0s; }
+.embers i:nth-child(2) { left: 22%; animation-delay: 2.4s; width: 4px; height: 4px; }
+.embers i:nth-child(3) { left: 35%; animation-delay: 4.1s; }
+.embers i:nth-child(4) { left: 51%; animation-delay: 1.2s; width: 5px; height: 5px; }
+.embers i:nth-child(5) { left: 64%; animation-delay: 3.3s; }
+.embers i:nth-child(6) { left: 77%; animation-delay: 5.2s; width: 4px; height: 4px; }
+.embers i:nth-child(7) { left: 88%; animation-delay: .7s; }
+.embers i:nth-child(8) { left: 95%; animation-delay: 2.9s; width: 5px; height: 5px; }
+@keyframes rise { 10% { opacity: .9; } 100% { transform: translate(-40px, -88vh); opacity: 0; } }
+
+/* ---------- faixa de pergaminho ---------- */
+.ribbon { overflow: hidden; background: linear-gradient(180deg, var(--parch), var(--parch-2)); border-block: 4px solid var(--wood); transform: rotate(-1.2deg); margin: -26px -10px 0; position: relative; z-index: 2; box-shadow: 0 10px 30px #000a; }
+.ribbon-track { display: flex; width: max-content; animation: roll 26s linear infinite; }
+.ribbon span { padding: 10px 26px; font-size: 20px; color: var(--brown); white-space: nowrap; }
+.ribbon span::after { content: "✦"; margin-left: 52px; color: #c47a1e; }
+@keyframes roll { to { transform: translateX(-50%); } }
+
+/* ---------- seções ---------- */
+.sec { padding: 90px 0; position: relative; }
+.sec-alt { background: repeating-linear-gradient(0deg, #ffffff04 0 2px, transparent 2px 46px), linear-gradient(180deg, var(--ground), var(--ground-2) 25%, var(--ground-2) 75%, var(--ground)); }
+.sec-green { background: radial-gradient(ellipse 70% 60% at 70% 50%, #4f7a2533, transparent 70%), var(--ground); }
+.split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+.split.rev { grid-template-columns: 1.2fr 1fr; }
+.split-text p { color: #f0e2c6; }
+.ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 30px; color: #f0e2c6; }
+.ticks li::before { content: "✦"; position: absolute; left: 0; top: -.05em; color: var(--gold); font-size: 20px; text-shadow: 0 0 10px #f2b84b88; }
+.ticks b { color: var(--ink); }
+
+/* moldura de madeira nas fotos */
+.shot { margin: 0; position: relative; border: 6px solid var(--wood-hi); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 0 0 3px #2e1a0b, 0 0 0 7px #a8743c66, 0 26px 50px #000c; background: #000; }
+.shot img { width: 100%; }
+.shot.gold { border-color: #c9922f; box-shadow: 0 0 0 3px #2e1a0b, 0 0 0 7px #f2b84b55, 0 26px 50px #000c, 0 0 50px #f2b84b33; }
+.shot.green { border-color: #6e8f33; box-shadow: 0 0 0 3px #1d2a0d, 0 0 0 7px #7fb54255, 0 26px 50px #000c; }
+.tilt { transform: perspective(1200px) rotateY(-6deg) rotateZ(.8deg); transition: transform .5s ease; }
+.tilt:hover { transform: none; }
+.shot.wide { margin: 10px auto 0; max-width: 1040px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 40px; }
+.gallery .shot { transition: transform .3s ease; }
+.gallery .shot:hover { transform: translateY(-6px); }
+.gallery figcaption { padding: 12px 14px; background: var(--parch); color: var(--brown); font-size: .95rem; line-height: 1.5; }
+.gallery figcaption b { color: #7a3d0c; }
+
+/* cartões de pergaminho */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+.card { background: linear-gradient(180deg, var(--parch), var(--parch-2)); color: #4a2e17; border: 4px solid var(--wood-hi); border-radius: 14px; padding: 20px 22px; box-shadow: 0 6px 0 #2e1a0b, 0 18px 30px #000a; }
+.card p { margin: 0; }
+
+/* chefs */
+.chefs { display: grid; grid-template-columns: 200px 1fr 200px; gap: 30px; align-items: center; }
+.chef { width: 100%; filter: drop-shadow(0 16px 22px #000c); animation: float 5s ease-in-out infinite; }
+.chef:last-child { animation-delay: 1.4s; }
+.chefs-text p { color: #f0e2c6; max-width: 56ch; margin: 0 auto; }
+
+/* chamada final */
+.final { padding: 80px 0 90px; background: radial-gradient(ellipse 60% 70% at 50% 40%, #ff8a3d22, transparent 70%), linear-gradient(180deg, var(--ground), #140c07); border-top: 4px solid var(--wood); }
+.final-logo { width: min(380px, 80vw); margin: 0 auto 6px; filter: drop-shadow(0 12px 20px #000c); }
+.final p { color: var(--muted); max-width: 56ch; margin: 0 auto 20px; }
+.ig-follow { display: flex; width: fit-content; align-items: center; gap: 10px; margin: 28px auto 0; color: var(--ink); text-decoration: none; font-size: 15px; }
+.ig-follow:hover b { color: var(--gold-hot); }
+.ig { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 2; }
+.ig .dot { fill: var(--gold); stroke: none; }
+
+/* rodapé */
+.foot { background: #140c07; border-top: 2px solid #3a2414; padding: 22px 0; font-size: 14px; }
+.foot-row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot nav a { color: var(--muted); text-decoration: none; }
+.foot nav a:hover { color: var(--gold-hot); }
+
+/* ---------- celular ---------- */
+@media (max-width: 860px) {
+  .split, .split.rev { grid-template-columns: 1fr; gap: 30px; }
+  .split.rev .shot { order: 2; }
+  .tilt { transform: none; }
+  .cards, .gallery { grid-template-columns: 1fr; }
+  .chefs { grid-template-columns: 1fr 1fr; }
+  .chefs-text { grid-column: 1 / -1; order: -1; }
+  .chef { max-width: 170px; margin: 0 auto; }
+  .top nav { margin-left: 0; }
+  .sec { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
